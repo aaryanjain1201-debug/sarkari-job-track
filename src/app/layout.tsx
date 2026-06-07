@@ -135,12 +135,14 @@ export default function RootLayout({
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9750885882313891" crossOrigin="anonymous" />
         {/* Plausible Analytics — privacy-friendly, no cookies, GDPR compliant */}
         {process.env.NODE_ENV === "production" && (
-          <script
-            defer
-            data-domain="sarkarigovtjob.online"
-            data-api="https://sarkarigovtjob.online/api/plausible/event"
-            src="https://plausible.io/js/script.tagged-events.js"
-          />
+          <>
+            <script async src="https://plausible.io/js/pa-L3_-eMxe_cdCXPOaeW9mI.js" />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()`,
+              }}
+            />
+          </>
         )}
         <script
           type="application/ld+json"

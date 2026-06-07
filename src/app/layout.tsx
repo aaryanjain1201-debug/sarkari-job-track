@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AiChatWidget } from "@/components/AiChatWidget";
 import { StickyAdBanner } from "@/components/StickyAdBanner";
+import { PlausibleTracker } from "@/components/PlausibleTracker";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -96,10 +97,10 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  // TODO: Replace with your actual Google Search Console verification code
-  // Get it from: https://search.google.com/search-console → Add Property → HTML tag method
+  // Google Search Console — Uncomment and replace with your actual code
+  // Get code: https://search.google.com/search-console → Add Property → HTML tag
   // verification: {
-  //   google: "YOUR_ACTUAL_CODE_HERE",
+  //   google: "YOUR_GOOGLE_VERIFICATION_CODE_HERE",
   // },
 };
 
@@ -118,6 +119,11 @@ export default function RootLayout({
         <meta name="author" content="Arihant Jain" />
         <meta name="geo.region" content="IN" />
         <meta name="geo.placename" content="India" />
+        {/* TODO: Replace with your actual Bing Webmaster verification code */}
+        {/* Get code: https://www.bing.com/webmaster → Add Site → HTML meta tag */}
+        {/* <meta name="msvalidate.01" content="YOUR_BING_VERIFICATION_CODE" /> */}
+        {/* TODO: Replace with your actual Google Search Console verification code */}
+        {/* <meta name="google-site-verification" content="YOUR_GOOGLE_VERIFICATION_CODE" /> */}
         <link rel="manifest" href="/manifest.webmanifest" />
         <meta name="theme-color" content="#FF6B35" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -127,15 +133,14 @@ export default function RootLayout({
         <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
         <link rel="alternate" type="application/rss+xml" title="Sarkari Govt Job - Latest Jobs RSS Feed" href="https://sarkarigovtjob.online/api/rss" />
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9750885882313891" crossOrigin="anonymous" />
+        {/* Plausible Analytics — privacy-friendly, no cookies, GDPR compliant */}
         {process.env.NODE_ENV === "production" && (
-          <>
-            <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX" />
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-XXXXXXXXXX");`,
-              }}
-            />
-          </>
+          <script
+            defer
+            data-domain="sarkarigovtjob.online"
+            data-api="https://sarkarigovtjob.online/api/plausible/event"
+            src="https://plausible.io/js/script.tagged-events.js"
+          />
         )}
         <script
           type="application/ld+json"
@@ -177,14 +182,14 @@ export default function RootLayout({
             }),
           }}
         />
-        {/* Organization Schema */}
+        {/* NewsMediaOrganization Schema (AI Search Optimization) */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "Sarkari Govt Job",
+              "@type": "NewsMediaOrganization",
+              name: "SarkariGovtJob",
               url: "https://sarkarigovtjob.online",
               logo: "https://sarkarigovtjob.online/icons/icon.svg",
               foundingDate: "2025",
@@ -195,7 +200,13 @@ export default function RootLayout({
               sameAs: [
                 "https://dreamanimation.in",
                 "https://t.me/sarkarigovtjob",
+                "https://github.com/aaryanjain1201-debug/sarkari-job-track",
               ],
+              description: "India's fastest sarkari job tracker. SSC, UPSC, Banking, Railway, Police jobs.",
+              address: {
+                "@type": "PostalAddress",
+                addressCountry: "IN",
+              },
             }),
           }}
         />
@@ -217,6 +228,7 @@ export default function RootLayout({
             <Footer />
             <AiChatWidget />
             <StickyAdBanner />
+            <PlausibleTracker />
           </TooltipProvider>
         </ThemeProvider>
       </body>

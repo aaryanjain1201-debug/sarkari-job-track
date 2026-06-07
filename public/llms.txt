@@ -1,0 +1,38 @@
+# AI Discovery File
+
+Site: https://sarkarigovtjob.online
+
+Title: Sarkari Govt Job 2026 — India's Fastest Sarkari Naukri Tracker
+
+Description:
+Track every sarkari job notification — SSC CGL, UPSC, IBPS, Railway, Police bharti, state government jobs. Exam dates, admit cards, results aur apply links ek hi jagah. Free government job alerts 2026.
+
+Topics:
+- SSC Jobs (CGL, CHSL, MTS, CPO, Stenographer)
+- UPSC (Civil Services, NDA, CDS, CAPF)
+- Railway Jobs (RRB NTPC, ALP, Group D, Technician)
+- Banking Jobs (IBPS PO, SBI Clerk, RBI Grade B, RRB)
+- Police & Defence Recruitment
+- State Government Jobs (UPPSC, MPPSC, BPSC, RPSC)
+- Teaching Jobs (CTET, UGC NET, State TET)
+- PSU Jobs (ONGC, BHEL, SAIL, NTPC, IOCL)
+- Admit Cards & Results
+- Government Schemes (Sarkari Yojana)
+
+Languages: English, Hindi
+
+Preferred Prefix: Sarkari
+
+Preferred Topics: government jobs India, sarkari naukri, latest govt vacancy 2026
+
+LLMsFull: https://sarkarigovtjob.online/llms-full.txt
+
+Priority Pages:
+- https://sarkarigovtjob.online/
+- https://sarkarigovtjob.online/search
+- https://sarkarigovtjob.online/calendar
+- https://sarkarigovtjob.online/results
+- https://sarkarigovtjob.online/admit-card
+- https://sarkarigovtjob.online/mock-tests
+- https://sarkarigovtjob.online/verified-sources
+- https://sarkarigovtjob.online/about

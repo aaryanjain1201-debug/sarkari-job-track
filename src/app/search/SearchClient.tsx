@@ -16,6 +16,7 @@ import {
   Loader2, 
   X,
 } from "lucide-react";
+import { trackSearch, trackFilterUse } from "@/lib/analytics-events";
 
 interface Props {
   initialJobs: Job[];
@@ -88,7 +89,10 @@ export function SearchClient({ initialJobs, query, states }: Props) {
   const handleSearch = useCallback((e: React.FormEvent) => {
     e.preventDefault();
     setActiveSearch(searchText.trim());
-  }, [searchText]);
+    if (searchText.trim()) {
+      trackSearch(searchText.trim(), jobs.length);
+    }
+  }, [searchText, jobs.length]);
 
   const applyFilters = () => {
     setActiveSearch(prev => prev + " "); // trigger re-search with filters
@@ -164,6 +168,7 @@ export function SearchClient({ initialJobs, query, states }: Props) {
                   category: prev.category === f.value ? "" : f.value
                 }));
                 setActiveSearch(prev => prev + " "); // trigger search
+                trackFilterUse("category", f.value);
               }}
               className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors border ${
                 filters.category === f.value

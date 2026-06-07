@@ -8,5 +8,15 @@
       "path": "/api/scrape",
       "schedule": "0 18 * * *"
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/plausible/event",
+      "destination": "https://plausible.io/api/event"
+    },
+    {
+      "source": "/api/plausible/js/:path*",
+      "destination": "https://plausible.io/js/:path*"
+    }
   ]
 }

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Mail, Check, Loader2, MessageCircle, ExternalLink } from "lucide-react";
+import { trackSubscribe } from "@/lib/analytics-events";
 
 interface Props {
   buttonText?: string;
@@ -41,6 +42,7 @@ export function EmailSubscribeForm({
       if (res.ok) {
         setStatus("success");
         localStorage.setItem("email_subscribed", "true");
+        trackSubscribe("email_form");
         onSuccess?.();
       } else {
         setErrorMsg(data.error || "Something went wrong");

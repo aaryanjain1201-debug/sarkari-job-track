@@ -29,6 +29,7 @@ import {
 import { Job } from "@/types/job";
 import { CountdownTimer } from "@/components/CountdownTimer";
 import { useEffect, useState } from "react";
+import { trackJobView, trackJobApply } from "@/lib/analytics-events";
 
 interface Props {
   job: Job;
@@ -42,6 +43,10 @@ export function JobDetailClient({ job, relatedJobs }: Props) {
     const bookmarks = JSON.parse(localStorage.getItem("bookmarks") || "[]");
     setIsBookmarked(bookmarks.includes(job.id));
   }, [job.id]);
+
+  useEffect(() => {
+    trackJobView(job.slug, job.category, job.title);
+  }, [job.slug, job.category, job.title]);
 
   const toggleBookmark = () => {
     const bookmarks: string[] = JSON.parse(localStorage.getItem("bookmarks") || "[]");
@@ -99,7 +104,7 @@ export function JobDetailClient({ job, relatedJobs }: Props) {
                 className="bg-[#FF6B35] hover:bg-[#e55a2b] text-white"
                 asChild
               >
-                <a href={job.apply_link} target="_blank" rel="noopener noreferrer">
+                <a href={job.apply_link} target="_blank" rel="noopener noreferrer" onClick={() => trackJobApply(job.slug, job.category)}>
                   Apply Now <ExternalLink className="h-4 w-4 ml-2" />
                 </a>
               </Button>
